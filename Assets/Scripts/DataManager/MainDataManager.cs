@@ -50,8 +50,8 @@ public class MainDataManager : MonoBehaviour
         SettingData settingData = new()
         {
             isHapticOn = true,
-            musicVolume = 0,
-            sfxVolume = 0
+            musicVolume = true,
+            sfxVolume = true
         };
         PlayerMainData newData = new()
         {
@@ -60,6 +60,8 @@ public class MainDataManager : MonoBehaviour
             maxDistanceInRun = 0,
             maxCoinsinRun = 0,
             totalDistanceCovered = 0,
+            speedBoost = 2,
+            shield = 2,
             settingData = settingData
         };
         return newData;
@@ -104,12 +106,14 @@ public class PlayerMainData
     public int maxCoinsinRun;
     public float totalDistanceCovered;
     public float maxDistanceInRun;
+    public int shield;
+    public int speedBoost;
     public SettingData settingData;
 }
 [System.Serializable]
 public class SettingData
 {
     public bool isHapticOn;
-    public float musicVolume;
-    public float sfxVolume;
+    public bool musicVolume;
+    public bool sfxVolume;
 }

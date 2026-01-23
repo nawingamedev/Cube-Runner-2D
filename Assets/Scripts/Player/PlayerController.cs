@@ -22,6 +22,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundRadius = 0.2f;
     [SerializeField] private LayerMask groundLayer;
 
+    public bool isPaused;
+
     private Rigidbody2D rb;
     private BoxCollider2D boxCollider;
     private bool isGrounded;
@@ -39,7 +41,6 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // Auto-run
         rb.linearVelocity = new Vector2(currentSpeed, rb.linearVelocity.y);
     }
 

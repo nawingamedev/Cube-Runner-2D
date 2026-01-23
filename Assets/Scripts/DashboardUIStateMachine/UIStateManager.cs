@@ -6,9 +6,8 @@ public class UIStateManager : MonoBehaviour
     public static UIStateManager instance;
     [SerializeField] private List<UIbaseStates> uIbaseStates;
     private UIbaseStates currentState;
-    
 
-    public void Initialize()
+    void Awake()
     {
         if(instance != null)
         {
@@ -16,6 +15,18 @@ public class UIStateManager : MonoBehaviour
             return;
         }
         instance = this;
+    }
+    void Start()
+    {
+        Initialize();
+    }
+    public void Initialize()
+    {
+        foreach (UIbaseStates uIbase in uIbaseStates)
+        {
+            uIbase.gameObject.SetActive(false);
+        }
+        ChangeState(UIStates.DashboardState);
     }
     public void ChangeState(UIbaseStates targetState)
     {

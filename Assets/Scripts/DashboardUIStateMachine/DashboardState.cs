@@ -11,4 +11,8 @@ public class DashboardState : UIbaseStates
     {
         gameObject.SetActive(false);
     }
+    public void OpenSettings()
+    {
+        UIStateManager.instance.ChangeState(UIStates.settingState);
+    }
 }

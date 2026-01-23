@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 4025332795465226870}
   - component: {fileID: 3841531318652392330}
   - component: {fileID: 8161535636994506659}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Group-8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -350,7 +350,7 @@ GameObject:
   - component: {fileID: 6420564187178412470}
   - component: {fileID: 5802739703694165701}
   - component: {fileID: 1878394059505528098}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Group-8 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
