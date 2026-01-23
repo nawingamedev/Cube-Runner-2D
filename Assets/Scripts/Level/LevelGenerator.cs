@@ -7,6 +7,7 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private int maxActiveChunkCount = 15;
     [SerializeField] private int maxDistance;
+    [SerializeField] private string[] chunkNames;
 
     private Queue<GameObject> chunkQueue = new();
     //private List<GameObject> chunkList = new();
@@ -27,7 +28,8 @@ public class LevelGenerator : MonoBehaviour
         chunkQueue.Enqueue(lastPlane);
         for(int i = 1; i < maxActiveChunkCount; i++)
         {
-            GameObject plane = ObjectPoolManager.instance.GetPrefab("chunk_1");
+            int j = Random.Range(0,chunkNames.Length);
+            GameObject plane = ObjectPoolManager.instance.GetPrefab(chunkNames[j]);
             plane.transform.position = lastChunk.spawnPoint.position;
             lastPlane = plane;
             lastChunk = lastPlane.GetComponent<ChunkBehaviour>();
@@ -47,7 +49,8 @@ public class LevelGenerator : MonoBehaviour
     void SpawnChunk()
     {
         RemoveChunk();
-        GameObject plane = ObjectPoolManager.instance.GetPrefab("chunk_1");
+        int j = Random.Range(0,chunkNames.Length);
+        GameObject plane = ObjectPoolManager.instance.GetPrefab(chunkNames[j]);
         plane.transform.position = lastChunk.spawnPoint.position;
         lastPlane = plane;
         lastChunk = lastPlane.GetComponent<ChunkBehaviour>();

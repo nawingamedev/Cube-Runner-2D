@@ -6,7 +6,7 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float xOffset = 3f;
     [SerializeField] private float fixedY = 0f;
 
-    private void LateUpdate()
+    private void Update()
     {
         if (!target) return;
 
