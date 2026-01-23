@@ -18,6 +18,9 @@ public class AudioManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
         audioProvider = GetComponent<AudioProvider>();
+    }
+    void Start()
+    {
         Initialize();
     }
     void Initialize()

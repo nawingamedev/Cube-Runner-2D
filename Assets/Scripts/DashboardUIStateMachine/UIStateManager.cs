@@ -30,6 +30,7 @@ public class UIStateManager : MonoBehaviour
     }
     public void ChangeState(UIbaseStates targetState)
     {
+        if(currentState == targetState) return;
         currentState?.ExitState();
         currentState = targetState;
         currentState.EnterState();

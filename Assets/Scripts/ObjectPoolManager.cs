@@ -14,7 +14,7 @@ public class ObjectPoolManager : MonoBehaviour
             return;
         }
         instance = this;
-        DontDestroyOnLoad(gameObject);
+        //DontDestroyOnLoad(gameObject);
     }
     public void Initialize()
     {

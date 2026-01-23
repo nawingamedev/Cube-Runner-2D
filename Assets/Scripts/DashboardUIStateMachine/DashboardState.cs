@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DashboardState : UIbaseStates
 {
@@ -14,5 +15,9 @@ public class DashboardState : UIbaseStates
     public void OpenSettings()
     {
         UIStateManager.instance.ChangeState(UIStates.settingState);
+    }
+    public void OpenGameplay()
+    {
+        SceneManager.LoadScene("GamePlayScene");
     }
 }

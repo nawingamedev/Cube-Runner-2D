@@ -2361,7 +2361,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1294145141}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1622922428}
+        m_TargetAssemblyTypeName: DashboardState, Assembly-CSharp
+        m_MethodName: OpenGameplay
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1294145141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2382,7 +2394,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4842210224150420620, guid: 0dedea54192b6473b9a02e91f9151680, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0dedea54192b6473b9a02e91f9151680, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2964,7 +2976,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1622922425
 RectTransform:
   m_ObjectHideFlags: 0
