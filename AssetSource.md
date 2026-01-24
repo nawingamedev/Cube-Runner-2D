@@ -46,7 +46,6 @@ This project uses free Sound Effects and Music from Pixabay. All assets are used
 - **Unity Asset Store**
 - **Link:** https://assetstore.unity.com/packages/2d/environments/free-2d-cartoon-parallax-background-205812
 
-
 ## 📜 License
 All assets are free to use for commercial and non-commercial purposes.  
 No attribution is required, but credits are given voluntarily.
