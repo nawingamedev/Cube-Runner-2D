@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float runSpeed = 5f;
     [SerializeField] private float boostSpeed = 5f;
     [SerializeField] private float jumpForce = 12f;
+    [SerializeField] private float fallBackTime = 0.5f;
     [SerializeField] private float slideDuration = 3f;
     [SerializeField] private float boostDuration = 10;
 
@@ -22,33 +24,71 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundRadius = 0.2f;
     [SerializeField] private LayerMask groundLayer;
 
-    public bool isPaused;
-
+    public delegate void PlayerDead(int dist,int coin);
+    public static PlayerDead playerDead;
+    public delegate void DistanceTraveled(int dist);
+    public static DistanceTraveled distanceTraveled;
+    public delegate void CoinCollected(int coin);
+    public static CoinCollected coinCollected;
     private Rigidbody2D rb;
     private BoxCollider2D boxCollider;
     private bool isGrounded;
     private bool isSliding;
     private bool isSpeedBoost;
     private bool isImmune;
+    private bool isStart;
     private float currentSpeed;
+    private float startXPos;
+    private float lastPosX;
+    private int coinCount;
+    private float distance;
+
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         boxCollider = GetComponent<BoxCollider2D>();
         currentSpeed = runSpeed;
+        isStart = true;
+        isImmune = false;
+        startXPos = transform.position.x;
     }
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(currentSpeed, rb.linearVelocity.y);
+        if(isStart){
+            float dist = Mathf.Abs(lastPosX - transform.position.x);
+            lastPosX = transform.position.x;
+            if (dist < 0.1f)
+            {
+                rb.linearVelocity = new Vector2(currentSpeed, rb.linearVelocity.y);
+                isStart = false;
+                Invoke(nameof(DelayStart),1.0f);
+            }
+            else{
+                rb.linearVelocity = new Vector2(currentSpeed, rb.linearVelocity.y);
+            }
+        }
     }
 
     private void Update()
     {
         CheckGround();
+        distance = Mathf.Abs(startXPos - transform.position.x);
+        distanceTraveled?.Invoke(Mathf.RoundToInt(distance));
     }
-
+    private void OnEnable()
+    {
+        PlayingState.jump += Jump;
+        PlayingState.slide += Slide;
+        PlayingState.speedBoost += SpeedBoost;
+    }
+    private void OnDisable()
+    {
+        PlayingState.jump -= Jump;
+        PlayingState.slide -= Slide;
+        PlayingState.speedBoost -= SpeedBoost;
+    }
     private void CheckGround()
     {
         isGrounded = Physics2D.OverlapCircle(
@@ -57,10 +97,14 @@ public class PlayerController : MonoBehaviour
             groundLayer
         );
     }
+    private void DelayStart()
+    {
+        isStart = true;
+    }
 
     // ---------- INPUT ACTIONS ----------
 
-    public void Jump()
+    void Jump()
     {
         if (!isGrounded || isSliding) return;
 
@@ -68,12 +112,12 @@ public class PlayerController : MonoBehaviour
         rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
     }
 
-    public void Slide()
+    void Slide()
     {
         if (!isGrounded || isSliding) return;
         StartCoroutine(SlideRoutine());
     }
-    public void SpeedBoost()
+    void SpeedBoost()
     {
         if (!isSpeedBoost)
         {
@@ -127,5 +171,28 @@ public class PlayerController : MonoBehaviour
     public void ResetSpeed()
     {
         currentSpeed = runSpeed;
+    }
+    // ---------- GAME OVER ----------
+    public void Gameover(ObstacleType obstacle)
+    {
+        if (obstacle == ObstacleType.spikes)
+        {
+            if (isImmune)
+            {
+                return;
+            }
+            isStart = false;
+            playerDead?.Invoke(Mathf.RoundToInt(distance),coinCount);
+        }
+        else if(obstacle == ObstacleType.pitfall)
+        {
+            isStart = false;
+            playerDead?.Invoke(Mathf.RoundToInt(distance),coinCount);
+        }
+    }
+    public void CoinCollect(int coin)
+    {
+        coinCount += coin;
+        coinCollected?.Invoke(coinCount);
     }
 }

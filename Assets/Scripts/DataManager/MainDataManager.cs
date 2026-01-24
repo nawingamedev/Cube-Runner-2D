@@ -75,6 +75,26 @@ public class MainDataManager : MonoBehaviour
         playerMainData.totalCoins += coins;
         SaveData(playerMainData);
     }
+    public int DeductCoins(int price)
+    {
+        int balance = price - playerMainData.totalCoins;
+
+        if (balance < 0)
+        {
+            playerMainData.totalCoins -= price;
+            SaveData(playerMainData);
+            return balance;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+    public void UpdateTotalDistane(float _distance)
+    {
+        playerMainData.totalDistanceCovered += _distance;
+        SaveData(playerMainData);
+    }
     public void UpdateDistance(float _distance)
     {
         playerMainData.totalDistanceCovered += _distance;

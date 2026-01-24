@@ -51,6 +51,7 @@ public enum UIStates
     DashboardState,
     settingState,
     shopState,
+    leaderBoardState
 }
 public abstract class UIbaseStates : MonoBehaviour
 {

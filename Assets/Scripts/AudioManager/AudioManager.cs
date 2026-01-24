@@ -22,26 +22,13 @@ public class AudioManager : MonoBehaviour
     void Start()
     {
         Initialize();
+        ChangeMusic("BGM");
     }
-    void Initialize()
+    public void Initialize()
     {
         SettingData settingData = MainDataManager.instance.playerMainData.settingData;
-        if (settingData.musicVolume)
-        {
-            audioMixer.SetFloat("Music_Vol",0);
-        }
-        else
-        {
-            audioMixer.SetFloat("Music_Vol",-80f);
-        }
-        if (settingData.sfxVolume)
-        {
-            audioMixer.SetFloat("SFX_Vol",0);
-        }
-        else
-        {
-            audioMixer.SetFloat("SFX_Vol",-80f);
-        }
+        audioMixer.SetFloat("Music_Vol", settingData.musicVolume ? 0f : -80f);
+        audioMixer.SetFloat("SFX_Vol", settingData.sfxVolume ? 0f : -80f);
     }
     public void Play2D(string _clipname)
     {
@@ -52,6 +39,7 @@ public class AudioManager : MonoBehaviour
     {
         AudioClip track = audioProvider.GetTrackByName(trackName);
         audioSourceMusic.clip = track;
+        audioSourceMusic.Play();
     }
     
 }

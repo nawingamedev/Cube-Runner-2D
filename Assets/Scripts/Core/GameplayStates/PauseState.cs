@@ -17,15 +17,21 @@ public class PauseState : GameplayBase
     public void Home()
     {
         Time.timeScale = 1;
+        HapticFeedManager.MediumFeedback();
+        AudioManager.instance?.Play2D("button");
         SceneManager.LoadScene("Dashboard");
     }
     public void Resume()
     {
+        HapticFeedManager.MediumFeedback();
+        AudioManager.instance?.Play2D("button");
         GameplayStateManager.instance.ChangeState(GameplayState.PlayingState);
     }
     public void Restart()
     {
         Time.timeScale = 1;
+        HapticFeedManager.MediumFeedback();
+        AudioManager.instance?.Play2D("button");
         SceneManager.LoadScene("GamePlayScene");
     }
 }

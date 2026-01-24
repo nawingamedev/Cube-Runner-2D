@@ -33,6 +33,7 @@ public class LevelGenerator : MonoBehaviour
             plane.transform.position = lastChunk.spawnPoint.position;
             lastPlane = plane;
             lastChunk = lastPlane.GetComponent<ChunkBehaviour>();
+            lastChunk.Initialize();
             chunkQueue.Enqueue(plane);
         }
         oldestChunk = chunkQueue.Peek().transform;
@@ -54,6 +55,7 @@ public class LevelGenerator : MonoBehaviour
         plane.transform.position = lastChunk.spawnPoint.position;
         lastPlane = plane;
         lastChunk = lastPlane.GetComponent<ChunkBehaviour>();
+        lastChunk.Initialize();
         chunkQueue.Enqueue(plane);
     }
     void RemoveChunk()

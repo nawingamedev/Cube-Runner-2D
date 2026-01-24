@@ -28,21 +28,31 @@ public class SettingsState : UIbaseStates
         SettingData settingData = MainDataManager.instance.playerMainData.settingData;
         settingData.isHapticOn = hapticToggle.isOn;
         MainDataManager.instance.SettingUpdate(settingData);
+        AudioManager.instance.Play2D("button");
+        HapticFeedManager.MediumFeedback();
     }
     public void MusicOnClick()
     {
         SettingData settingData = MainDataManager.instance.playerMainData.settingData;
         settingData.musicVolume = musicToggle.isOn;
         MainDataManager.instance.SettingUpdate(settingData);
+        AudioManager.instance.Initialize();
+        AudioManager.instance.Play2D("button");
+        HapticFeedManager.MediumFeedback();
     }
     public void SFXOnClick()
     {
         SettingData settingData = MainDataManager.instance.playerMainData.settingData;
         settingData.sfxVolume = sfxToggle.isOn;
         MainDataManager.instance.SettingUpdate(settingData);
+        AudioManager.instance.Initialize();
+        AudioManager.instance.Play2D("button");
+        HapticFeedManager.MediumFeedback();
     }
     public void OnBackClick()
     {
         UIStateManager.instance.ChangeState(UIStates.DashboardState);
+        AudioManager.instance.Play2D("button");
+        HapticFeedManager.MediumFeedback();
     }
 }

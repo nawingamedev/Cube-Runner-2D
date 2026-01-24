@@ -4,6 +4,7 @@ using UnityEngine;
 public class GameplayStateManager : MonoBehaviour
 {
     public static GameplayStateManager instance;
+    public int totalCoins,totalDistance;
     [SerializeField] private List<GameplayBase> gamePlayStates;
     private GameplayBase currentState;
     void Awake()
@@ -19,6 +20,14 @@ public class GameplayStateManager : MonoBehaviour
     {
         Initialize();
     }
+    void OnEnable()
+    {
+        PlayerController.playerDead += Gameover;
+    }
+    void OnDisable()
+    {
+        PlayerController.playerDead -= Gameover;
+    }
     void Initialize()
     {
         foreach(GameplayBase state in gamePlayStates)
@@ -26,10 +35,6 @@ public class GameplayStateManager : MonoBehaviour
             state.gameObject.SetActive(false);
         }
         ChangeState(GameplayState.PlayingState);
-    }
-    void Gameover()
-    {
-        ChangeState(GameplayState.GameOverState);
     }
     public void ChangeState(GameplayBase targetState)
     {
@@ -47,6 +52,14 @@ public class GameplayStateManager : MonoBehaviour
                 ChangeState(state);
             }
         }
+    }
+    void Gameover(int dist,int coin)
+    {
+        totalCoins = coin;
+        totalDistance = dist;
+        AudioManager.instance?.Play2D("gameover");
+        HapticFeedManager.HeavyFeedback();
+        ChangeState(GameplayState.GameOverState);
     }
 }
 public enum GameplayState

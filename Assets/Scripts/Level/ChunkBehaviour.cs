@@ -4,15 +4,12 @@ public class ChunkBehaviour : MonoBehaviour
 {
     public Transform spawnPoint;
     public Transform[] coinPoints;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Initialize()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        for (int i=0;i<coinPoints.Length;i++)
+        {
+            Transform coin = ObjectPoolManager.instance.GetPrefab("coin").transform;
+            coin.position = coinPoints[i].position;
+        }
     }
 }
